@@ -3,7 +3,23 @@
 <meta name="theme-color" content="#173A34">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SGC">
-<style>body{margin:0}[hidden]{display:none!important}</style>
+<style>body{margin:0}[hidden]{display:none!important}
+/* rev 21 — menus por projeto */
+.ctx-geral [data-ctx="p"],.ctx-proj [data-ctx="g"]{display:none!important}
+.projbar{order:1;display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 260px;padding-left:12px;margin-left:4px;border-left:1px solid var(--line)}
+.projbar[hidden]{display:none}
+.top-r{order:2}
+.pb-back{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--surface-2);border-radius:8px;padding:6px 10px 6px 6px;font-family:var(--f-disp);font-weight:600;font-size:13.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;flex:none}
+.pb-back:hover{color:var(--ink)}
+.pb-back svg{stroke:currentColor;fill:none;stroke-width:2.2}
+.pb-se{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.pb-eb{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+.pb-sel,.pb-nm{font-family:var(--f-disp);font-weight:700;font-size:18px;letter-spacing:.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pb-sel{appearance:none;border:0;border-radius:6px;padding:1px 24px 1px 0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23889' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 6px center;cursor:pointer;min-width:0}
+.pb-sel:hover{background-color:var(--surface-2)}
+.ctx-proj .top{box-shadow:inset 0 -3px 0 var(--tag)}
+@media (max-width:759px){.projbar{order:4;flex-basis:100%;margin-left:0;padding-left:0;border-left:0;padding-top:2px}.pb-sel,.pb-nm{font-size:17px}}
+</style>
 <script src="config.js"></script></head><body><!DOCTYPE html>
 <html lang="pt-BR"><head><base target="_top"><meta charset="utf-8">
 <title>SGC — Sistema de Gestão dos Comissionamentos</title>
@@ -507,29 +523,32 @@ html{-webkit-text-size-adjust:100%}
       <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 3h14l5 5v19H3V8z" fill="var(--tag)"/><circle cx="15" cy="9" r="2.6" fill="var(--surface)"/><path d="M9 16h12M9 20.5h8" stroke="var(--tag-ink)" stroke-width="2.2" stroke-linecap="round"/></svg>
       <span>SGC<span class="full"> · Gestão dos Comissionamentos</span></span>
     </div>
+    <div class="projbar" id="projBar" hidden></div>
     <div class="top-r">
       <button id="instBtn" class="role" type="button" hidden>Instalar app</button><span id="syncChip" class="role" role="status" hidden></span><button id="roleChip" class="role" data-act="role" title="Minha conta: senha e sair" hidden></button>
-      <select id="seSel" class="sel" aria-label="Subestação"><option value="">Todas as subestações</option></select>
+      <select id="seSel" class="sel" aria-label="Subestação" hidden><option value="">Todas as subestações</option></select>
       <button class="icon-btn" id="adminBtn" data-act="admin" aria-label="Administração" title="Subestações e usuários" hidden>
         <svg width="20" height="20" viewBox="0 0 24 24"><path d="M4 20V9m8 11V4m8 16v-8"/><path d="M2 9h4M10 8h4M18 12h4"/></svg>
       </button>
     </div>
     <nav class="tabs" aria-label="Seções">
-      <button class="tab" data-act="view" data-v="inicio">Início</button>
-      <button class="tab" data-act="view" data-v="unifilar">Unifilar</button>
-      <button class="tab" data-act="view" data-v="sa">Serviços auxiliares</button>
-      <button class="tab" data-act="view" data-v="casa">Casa de comando</button>
-      <button class="tab" data-act="view" data-v="spcs">Sistema SPCS</button>
-      <button class="tab" data-act="view" data-v="obra">Obra</button>
-      <button class="tab" data-act="view" data-v="oem">O&amp;M</button>
-      <button class="tab" data-act="view" data-v="superv">Supervisão</button>
-      <button class="tab" data-act="view" data-v="energ">Energização</button>
-      <button class="tab" data-act="view" data-v="crono">Cronograma</button>
-      <button class="tab" data-act="view" data-v="histo">Histograma</button>
-      <button class="tab" data-act="view" data-v="asbuilt">As-Built</button>
-      <span class="tab-sep" aria-hidden="true"></span>
-      <button class="tab" data-act="view" data-v="lista">Lista</button>
-      <button class="tab" data-act="view" data-v="painel">Painel</button>
+      <button class="tab" data-act="view" data-v="inicio" data-ctx="g">Início</button>
+      <button class="tab" data-act="view" data-v="lista" data-ctx="g">Lista geral</button>
+      <button class="tab" data-act="view" data-v="painel" data-ctx="g">Painel geral</button>
+      <button class="tab" data-act="view" data-v="unifilar" data-ctx="p">Unifilar</button>
+      <button class="tab" data-act="view" data-v="sa" data-ctx="p">Serviços auxiliares</button>
+      <button class="tab" data-act="view" data-v="casa" data-ctx="p">Casa de comando</button>
+      <button class="tab" data-act="view" data-v="spcs" data-ctx="p">Sistema SPCS</button>
+      <button class="tab" data-act="view" data-v="obra" data-ctx="p">Obra</button>
+      <button class="tab" data-act="view" data-v="oem" data-ctx="p">O&amp;M</button>
+      <button class="tab" data-act="view" data-v="superv" data-ctx="p">Supervisão</button>
+      <button class="tab" data-act="view" data-v="energ" data-ctx="p">Energização</button>
+      <button class="tab" data-act="view" data-v="crono" data-ctx="p">Cronograma</button>
+      <button class="tab" data-act="view" data-v="histo" data-ctx="p">Histograma</button>
+      <button class="tab" data-act="view" data-v="asbuilt" data-ctx="p">As-Built</button>
+      <span class="tab-sep" aria-hidden="true" data-ctx="p"></span>
+      <button class="tab" data-act="view" data-v="lista" data-ctx="p">Lista</button>
+      <button class="tab" data-act="view" data-v="painel" data-ctx="p">Painel</button>
     </nav>
   </div>
 </header>
@@ -537,14 +556,16 @@ html{-webkit-text-size-adjust:100%}
 <main id="main"></main>
 
 <nav class="bnav" aria-label="Seções">
-  <button data-act="view" data-v="inicio"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Início</button>
-  <button data-act="view" data-v="unifilar"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 5h18M7 5v4m0 4v6M17 5v14"/><rect x="5" y="9" width="4" height="4"/><circle cx="17" cy="12" r="2.5"/></svg>Unifilar</button>
-  <button data-act="view" data-v="spcs"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/></svg>SPCS</button>
-  <button data-act="view" data-v="superv"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M6 12l3-3 3 2 5-5"/></svg>Superv.</button>
-  <button data-act="view" data-v="obra"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 7.5V11M9.5 8.3V12m5-3.7V12"/><path d="M10 7.5h4"/></svg>Obra</button>
-  <button data-act="view" data-v="energ"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7 3h10v18H7z"/></svg>Energiz.</button>
-  <button data-act="view" data-v="lista"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><rect x="3" y="4.5" width="3" height="3"/><rect x="3" y="10.5" width="3" height="3"/><rect x="3" y="16.5" width="3" height="3"/></svg>Lista</button>
-  <button data-act="mais" data-v="mais" id="bMais"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mais</button>
+  <button data-act="view" data-v="inicio" data-ctx="g"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Início</button>
+  <button data-act="view" data-v="unifilar" data-ctx="p"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 5h18M7 5v4m0 4v6M17 5v14"/><rect x="5" y="9" width="4" height="4"/><circle cx="17" cy="12" r="2.5"/></svg>Unifilar</button>
+  <button data-act="view" data-v="spcs" data-ctx="p"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/></svg>SPCS</button>
+  <button data-act="view" data-v="superv" data-ctx="p"><svg width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M6 12l3-3 3 2 5-5"/></svg>Superv.</button>
+  <button data-act="view" data-v="obra" data-ctx="p"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 7.5V11M9.5 8.3V12m5-3.7V12"/><path d="M10 7.5h4"/></svg>Obra</button>
+  <button data-act="view" data-v="energ" data-ctx="p"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M7 3h10v18H7z"/></svg>Energiz.</button>
+  <button data-act="view" data-v="lista" data-ctx="p"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><rect x="3" y="4.5" width="3" height="3"/><rect x="3" y="10.5" width="3" height="3"/><rect x="3" y="16.5" width="3" height="3"/></svg>Lista</button>
+  <button data-act="view" data-v="lista" data-ctx="g"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><rect x="3" y="4.5" width="3" height="3"/><rect x="3" y="10.5" width="3" height="3"/><rect x="3" y="16.5" width="3" height="3"/></svg>Lista</button>
+  <button data-act="view" data-v="painel" data-ctx="g"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/></svg>Painel</button>
+  <button data-act="mais" data-v="mais" id="bMais" data-ctx="p"><svg width="22" height="22" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mais</button>
 </nav>
 
 <button class="fab" id="fab" data-act="new" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 3v12M3 9h12" stroke-linecap="round"/></svg>Pendência</button>
@@ -700,7 +721,7 @@ const S = {cfgApp:null,oem:[],asbuilt:[],energ:[],sample:null,sampleMax:0,boot:t
   loadedSE:false,loadedP:false,loadedT:false,loadedU:false,
   view:'inicio',seId:'',sel:null,zoom:1,stack:[],lt:'p',
   f:{st:'abertas',prio:'',cat:'',q:'',ord:'prio'},ft:{st:'todos',q:''},draft:null,W:null,Wid:null};
-try{S.seId=localStorage.getItem('pse.se')||'';const z=parseFloat(localStorage.getItem('pse.zoom'));if(z)S.zoom=z}catch(e){}
+try{S.ultSE=localStorage.getItem('pse.se')||'';S.seId='';const z=parseFloat(localStorage.getItem('pse.zoom'));if(z)S.zoom=z}catch(e){}
 
 /* ================= utilidades ================= */
 const $=s=>document.querySelector(s);
@@ -954,7 +975,7 @@ function renderHeader(){
   const sel=$('#seSel');
   sel.innerHTML=`<option value="">Todas as subestações</option>`+S.ses.map(s=>`<option value="${esc(s.id)}">${esc(s.sigla?s.sigla+' — ':'')}${esc(s.nome)}</option>`).join('');
   sel.value=seById(S.seId)?S.seId:'';
-  $('#fab').hidden=!(R.canAct()&&S.ses.length);
+  $('#fab').hidden=!(R.canAct()&&S.ses.length&&seById(S.seId));
   const r=R.role(),rc=$('#roleChip');rc.hidden=!r;if(r){rc.className='role r-'+r;rc.innerHTML=r==='admin'?'Admin<span class="full">istrador</span>':ROLES[r]}
   const ab=$('#adminBtn');ab.hidden=!R.owner();ab.querySelector('.dot')?.remove();if(R.owner()&&S.sols.length)ab.insertAdjacentHTML('beforeend',`<span class="dot">${S.sols.length}</span>`);
 }
@@ -981,8 +1002,26 @@ function withPreserve(el,fn){
   for(const id in vals){const i=document.getElementById(id);if(i&&el.contains(i)&&i.type!=='file')i.value=vals[id]}
   if(aid){const n=document.getElementById(aid);if(n){n.focus();if(ss&&n.setSelectionRange)try{n.setSelectionRange(ss[0],ss[1])}catch(e){}}}
 }
+/* Menus por projeto: fora de uma subestação só aparecem os menus gerais (Início, Lista geral, Painel geral);
+   ao entrar numa subestação (card do Início) aparece o menu dela, com o nome da SE e o botão de voltar. */
+const PROJ_V=new Set(['unifilar','sa','casa','spcs','obra','oem','superv','energ','crono','histo','asbuilt']);
+const noProjeto=()=>!!seById(S.seId);
+function navCtx(){
+  if(S.view==='inicio')S.seId='';
+  if(PROJ_V.has(S.view)&&!noProjeto()&&S.ses.length&&!(S.boot||(S.db&&!S.loadedSE))){
+    if(S.ses.length===1)S.seId=S.ses[0].id;else if(abaOk('inicio'))S.view='inicio'}
+  const se=seById(S.seId),pj=!!se,b=document.body;
+  b.classList.toggle('ctx-proj',pj);b.classList.toggle('ctx-geral',!pj);
+  if(pj){S.ultSE=se.id;try{localStorage.setItem('pse.se',se.id)}catch(e){}}
+  const pb=$('#projBar');if(pb){pb.hidden=!pj;
+    if(pj){const volta=abaOk('inicio')||S.ses.length>1;
+      pb.innerHTML=`${volta?`<button class="pb-back" data-act="proj-sair" title="Sair desta subestação e voltar para todas"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span>Subestações</span></button>`:''}
+        <label class="pb-se"><span class="pb-eb">Subestação</span>${S.ses.length>1?`<select id="projSel" class="pb-sel" aria-label="Trocar de subestação">${S.ses.slice().sort((a,c)=>String(a.sigla||a.nome).localeCompare(String(c.sigla||c.nome))).map(x=>`<option value="${esc(x.id)}"${x.id===se.id?' selected':''}>${esc(x.sigla?x.sigla+' — ':'')}${esc(x.nome)}</option>`).join('')}</select>`:`<b class="pb-nm">${esc(se.sigla?se.sigla+' — ':'')}${esc(se.nome)}</b>`}</label>`}
+    else pb.innerHTML=''}
+  const fb=$('#fab');if(fb)fb.hidden=!(R.canAct()&&pj)}
 function renderView(){
-  if(!abaOk(S.view)){const v=abasVis()[0];if(v)S.view=v}
+  navCtx();
+  if(!abaOk(S.view)){const vs=abasVis(),v=vs.find(x=>noProjeto()?PROJ_V.has(x)||x==='lista'||x==='painel':!PROJ_V.has(x))||vs[0];if(v)S.view=v;navCtx()}
   {const pj=R.role()==='projetista';document.body.classList.toggle('r-proj',pj);if(pj&&S.view!=='asbuilt')S.view='asbuilt'}
   renderNav();abasNav();const m=$('#main');
   withPreserve(m,()=>{
@@ -3465,7 +3504,7 @@ function renderInicio(m){
     <div class="uhead"><div><span class="eyebrow mono">SGC · ${S.ses.length} subestaç${S.ses.length>1?'ões':'ão'}</span><h1>Subestações</h1></div>
       <div class="stats"><div class="stat"><b>${tot('abertas')}</b><span>pendências abertas</span></div><div class="stat alta"><b>${tot('alta')}</b><span>alta</span></div><div class="stat val"><b>${tot('aprovar')}</b><span>a aprovar</span></div>${R.approver()&&abaOk('energ')?`<div class="stat"><b>${tot('pexMeu')}</b><span>PEX com você</span></div>`:''}</div></div>
     ${S.ses.length>6?`<div class="oem-bar"><input type="search" id="iniQ" placeholder="Buscar subestação" value="${esc(INI.q)}" aria-label="Buscar subestação"></div>`:''}
-    <div class="secards ini-cards">${rs.map(({se,r})=>`<button class="secard ini-c${S.seId===se.id?' on':''}" data-act="ini-se" data-id="${esc(se.id)}">
+    <div class="secards ini-cards">${rs.map(({se,r})=>`<button class="secard ini-c${S.ultSE===se.id?' on':''}" data-act="ini-se" data-id="${esc(se.id)}">
       <span class="ini-top"><span class="sg">${esc(se.sigla||'')}</span><span class="ini-kv">${[...new Set((se.setores||[]).map(s=>s.kv))].map(k=>`<i style="--c:${kvVar(k)}">${esc(k)}</i>`).join('')}</span></span>
       <h3>${esc(se.nome)}</h3>
       <div class="stats"><div class="stat"><b>${r.abertas}</b><span>abertas</span></div><div class="stat alta"><b>${r.alta}</b><span>alta</span></div><div class="stat val"><b>${r.aprovar}</b><span>a aprovar</span></div><div class="stat ok"><b>${r.testesOk}/${r.testes}</b><span>testes</span></div></div>
@@ -3475,7 +3514,8 @@ function renderInicio(m){
     ${R.owner()?`<button class="secard ini-novo" data-act="se-new" data-model="1"><span class="sg">+</span><h3>Nova subestação</h3><span class="muted">Gerar o unifilar pelo modelo</span></button>`:''}</div>
     ${!rs.length?'<p class="muted">Nenhuma subestação com esse nome.</p>':''}</div>`}
 document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='iniQ'){INI.q=t.value;renderView()}});
-const INI_ACT={'ini-se':b=>{S.seId=b.dataset.id;S.sel=null;try{localStorage.setItem('pse.se',S.seId)}catch(e){};renderHeader();setView(abaOk('unifilar')?'unifilar':(abasVis().find(v=>v!=='inicio')||'inicio'))}};
+const INI_ACT={'proj-sair':()=>{S.seId='';S.sel=null;closeSheet();setView(abaOk('inicio')?'inicio':S.view)},
+  'ini-se':b=>{S.seId=b.dataset.id;S.sel=null;try{localStorage.setItem('pse.se',S.seId)}catch(e){};renderHeader();setView(abaOk('unifilar')?'unifilar':(abasVis().find(v=>PROJ_V.has(v))||abasVis().find(v=>v!=='inicio')||'inicio'))}};
 /* ================= PEX: tramitação entre os usuários internos =================
    pex.tram = {ativa, rodada, rota:[uid], atual:{u,desde,por}|null, passos:[{u,area,ini,fim,acao,por,rodada,ncom}], enviada, concl}
    pex.coments = [{id,u,area,em,rev,rodada,txt,anexos:[{id,nome,tipo}]}]
@@ -3943,7 +3983,7 @@ async function submitSE(){
   btn.disabled=true;btn.textContent='Salvando…';
   try{
     const data={nome:W.nome.trim(),sigla:W.sigla.trim(),setores:W.setores,...Object.fromEntries(SISK.map(k=>[k,W[k]])),atualizadoEm:Date.now()};
-    if(S.Wid){const prev={...(seById(S.Wid)||{})};delete prev.id;await S.db.doc('subestacoes/'+S.Wid).set({...prev,...data,criadoEm:prev.criadoEm||Date.now()})}
+    if(S.Wid){const prev={...(seById(S.Wid)||{})};delete prev.id;await S.db.doc('subestacoes/'+S.Wid).set({...prev,...data,criadoEm:prev.criadoEm||Date.now()});S.seId=S.Wid}
     else{const ref=S.db.collection('subestacoes').doc();await ref.set({...data,criadoEm:Date.now()});S.seId=ref.id;try{localStorage.setItem('pse.se',ref.id)}catch(e){}}
     toast('Subestação salva');closeSheet();setView('unifilar');
   }catch(e){err.textContent=errMsg(e);btn.disabled=false;btn.textContent='Salvar subestação'}
@@ -4151,6 +4191,7 @@ document.addEventListener('change',e=>{
   if(/^e-kvs-/.test(t.id)&&S.W){const st=S.W.setores[+t.dataset.i];if(t.value==='outra')st.kv='';else{st.kv=t.value;st.arranjo=ARR_DEF(t.value)}rerenderEditor()}
   if(t.dataset.ucont!=null&&t.dataset.ucont)dbDo(()=>S.db.doc('contatos/'+t.dataset.ucont).update({contato:t.value.trim()}),'Contato atualizado');
   if(t.dataset.utipo)dbDo(()=>S.db.doc('usuarios/'+t.dataset.utipo).update({tipo:t.value}),'Tipo de usuário atualizado');
+  if(t.id==='projSel'){S.seId=t.value;S.sel=null;renderHeader();renderView();return}
   if(t.id==='seSel'){S.seId=t.value;S.sel=null;try{localStorage.setItem('pse.se',S.seId)}catch(x){};renderView()}
   if(t.id==='fPrio'){S.f.prio=t.value;renderRows()}
   if(t.id==='fCat'){S.f.cat=t.value;renderRows()}
